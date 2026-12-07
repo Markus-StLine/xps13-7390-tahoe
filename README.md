@@ -23,7 +23,7 @@ macOS Tahoe 26.7.3 with OpenCore 1.0.8, upgraded from Sonoma 14.8.7, dual bootin
 |---|---|
 | Graphics acceleration (Metal 3) | ✅ |
 | Wi-Fi | ✅ with `itlwm` + HeliPort |
-| Bluetooth | ✅ turns on; device pairing not verified |
+| Bluetooth, including pairing | ✅ with the 2.5.4 fork (see below) |
 | Audio (speakers) | ✅ with VoodooHDA |
 | Sleep, from the menu and by closing the lid | ✅ |
 | Microphone, headphone jack, webcam, individual USB ports, Thunderbolt | ❔ not verified |
@@ -51,7 +51,7 @@ Only the configuration and the ACPI tables. Download kexts, drivers and OpenCore
 | `CPUFriend.kext` | 1.3.0 | [CPUFriend](https://github.com/acidanthera/CPUFriend/releases) (`CPUFriendDataProvider.kext` is included here) |
 | `NVMeFix.kext` | 1.1.1 | [NVMeFix](https://github.com/acidanthera/NVMeFix/releases) |
 | `itlwm.kext` | 2.3.0 | [itlwm](https://github.com/OpenIntelWireless/itlwm/releases) |
-| `IntelBluetoothFirmware.kext` | 2.4.0 | [IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/releases) |
+| `IntelBluetoothFirmware.kext`, `IntelBTPatcher.kext` | 2.5.4 | [lshbluesky fork](https://github.com/lshbluesky/IntelBluetoothFirmware/releases) (unofficial) |
 | `BlueToolFixup.kext` | 2.7.2 | [BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM/releases) |
 
 ### Serial numbers
@@ -62,9 +62,11 @@ Generate your own with [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) for `M
 
 Install [HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases) **before** upgrading. On Tahoe, open it, join your network and add it to your login items. This laptop has no Ethernet, and `itlwm` does not work in the installer or in Recovery.
 
-## Bluetooth and the IntelBTPatcher kernel panics
+## Bluetooth
 
-**Do not enable `IntelBTPatcher.kext` 2.4.0.** On this machine it caused 7 identical kernel panics:
+Use `IntelBluetoothFirmware` and `IntelBTPatcher` **2.5.4** from the [lshbluesky fork](https://github.com/lshbluesky/IntelBluetoothFirmware/releases), with `BlueToolFixup`.
+
+**Do not use the official `IntelBTPatcher.kext` 2.4.0.** On this machine it caused 7 identical kernel panics:
 
 ```
 panic: IOGMD: not wired for the IODMACommand @IOMemoryDescriptor.cpp:3537
@@ -72,9 +74,11 @@ com.zxystd.IntelBTPatcher : CIntelBTPatcher::newHostDeviceRequest
 Process: UVCAssistant
 ```
 
-The patcher also intercepts the webcam's USB requests. See [IntelBluetoothFirmware#486](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/issues/486).
+The patcher also intercepts the webcam's USB requests. The fork prepares the memory descriptor before reading it. No panic since switching, but the observation period is still short. See [IntelBluetoothFirmware#486](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/issues/486).
 
-`IntelBluetoothFirmware` and `BlueToolFixup` are enough, plus the `-ibtcompatbeta` boot argument and these NVRAM variables (already in `config.plist`), without which `bluetoothd` keeps faulting:
+Disabling the patcher also stops the panics, but then new devices cannot be paired.
+
+You also need the `-ibtcompatbeta` boot argument and these NVRAM variables (already in `config.plist`), without which `bluetoothd` keeps faulting:
 
 | Variable | Value |
 |---|---|
