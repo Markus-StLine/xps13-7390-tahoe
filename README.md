@@ -1,44 +1,44 @@
-# Hackintosh: Dell XPS 13 7390 con macOS Tahoe
+# Hackintosh: Dell XPS 13 7390 on macOS Tahoe
 
-macOS Tahoe 26.7.3 con OpenCore 1.0.8, aggiornato da Sonoma 14.8.7, in dual boot con Windows.
+macOS Tahoe 26.7.3 with OpenCore 1.0.8, upgraded from Sonoma 14.8.7, dual booting with Windows.
 
-> Provato su un solo computer. Fai un backup e prova sempre la EFI da chiavetta prima di toccare il disco interno.
+> Tested on a single machine. Back up first, and always try an EFI from a USB stick before touching the internal disk.
 
 ## Hardware
 
-| Componente | Modello |
+| Component | Model |
 |---|---|
 | Computer | Dell XPS 13 7390 |
 | CPU | Intel Core i7-10510U (Comet Lake) |
-| Grafica | Intel UHD Graphics 630 |
+| Graphics | Intel UHD Graphics 630 |
 | RAM | 16 GB |
 | SSD | Crucial P3 1 TB (CT1000P3SSD8) |
 | Wi-Fi / Bluetooth | Intel AX200 |
 | Audio | Realtek ALC299 |
 | SMBIOS | MacBookPro16,4 |
 
-## Cosa funziona
+## What works
 
-| Funzione | Stato |
+| Feature | Status |
 |---|---|
-| Grafica accelerata (Metal 3) | ✅ |
-| Wi-Fi | ✅ con `itlwm` + HeliPort |
-| Bluetooth | ✅ si accende; abbinamento dei dispositivi non verificato |
-| Audio (altoparlanti) | ✅ con VoodooHDA |
-| Sospensione, da menu e da coperchio | ✅ |
-| Microfono, jack cuffie, webcam, porte USB una per una, Thunderbolt | ❔ non verificati |
-| AirDrop | ❌ non supportato da `itlwm` |
-| Lettore di impronte, lettore di schede | ❌ non configurati |
+| Graphics acceleration (Metal 3) | ✅ |
+| Wi-Fi | ✅ with `itlwm` + HeliPort |
+| Bluetooth | ✅ turns on; device pairing not verified |
+| Audio (speakers) | ✅ with VoodooHDA |
+| Sleep, from the menu and by closing the lid | ✅ |
+| Microphone, headphone jack, webcam, individual USB ports, Thunderbolt | ❔ not verified |
+| AirDrop | ❌ not supported by `itlwm` |
+| Fingerprint reader, card reader | ❌ not configured |
 
-## Contenuto del repository
+## What is in this repository
 
-Ci sono solo la configurazione e le tabelle ACPI. Kext, driver e binari di OpenCore vanno scaricati dai progetti originali.
+Only the configuration and the ACPI tables. Download kexts, drivers and OpenCore binaries from their original projects.
 
-`config.plist` è quello in uso, con tre modifiche: seriali rimossi, voci dei kext non usati su Tahoe eliminate, elenco `Misc > Tools` svuotato.
+`config.plist` is the one in use, with three changes: serial numbers removed, entries for kexts not used on Tahoe deleted, and the `Misc > Tools` list emptied.
 
-### File da aggiungere
+### Files to add
 
-| File | Versione | Dove |
+| File | Version | Source |
 |---|---|---|
 | `BOOTx64.efi`, `OpenCore.efi`, `OpenRuntime.efi`, `ResetNvramEntry.efi`, `ToggleSipEntry.efi` | 1.0.8 | [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg/releases) |
 | `HfsPlus.efi` | | [OcBinaryData](https://github.com/acidanthera/OcBinaryData) |
@@ -48,23 +48,23 @@ Ci sono solo la configurazione e le tabelle ACPI. Kext, driver e binari di OpenC
 | `VoodooPS2Controller.kext` | 2.3.7 | [VoodooPS2](https://github.com/acidanthera/VoodooPS2/releases) |
 | `VoodooI2C.kext`, `VoodooI2CHID.kext` | 2.9.1 | [VoodooI2C](https://github.com/VoodooI2C/VoodooI2C/releases) |
 | `BrightnessKeys.kext` | 1.0.3 | [BrightnessKeys](https://github.com/acidanthera/BrightnessKeys/releases) |
-| `CPUFriend.kext` | 1.3.0 | [CPUFriend](https://github.com/acidanthera/CPUFriend/releases) (`CPUFriendDataProvider.kext` è già qui) |
+| `CPUFriend.kext` | 1.3.0 | [CPUFriend](https://github.com/acidanthera/CPUFriend/releases) (`CPUFriendDataProvider.kext` is included here) |
 | `NVMeFix.kext` | 1.1.1 | [NVMeFix](https://github.com/acidanthera/NVMeFix/releases) |
 | `itlwm.kext` | 2.3.0 | [itlwm](https://github.com/OpenIntelWireless/itlwm/releases) |
 | `IntelBluetoothFirmware.kext` | 2.4.0 | [IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/releases) |
 | `BlueToolFixup.kext` | 2.7.2 | [BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM/releases) |
 
-### Seriali
+### Serial numbers
 
-Genera i tuoi con [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) per `MacBookPro16,4` e sostituisci in `PlatformInfo > Generic`: `SystemSerialNumber`, `MLB`, `SystemUUID`, `ROM`.
+Generate your own with [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) for `MacBookPro16,4` and replace these in `PlatformInfo > Generic`: `SystemSerialNumber`, `MLB`, `SystemUUID`, `ROM`.
 
 ## Wi-Fi
 
-Installa [HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases) **prima** di aggiornare. Su Tahoe aprilo, collegati alla rete e aggiungilo agli elementi di login. Il PC non ha Ethernet e `itlwm` non funziona nell'installer né in Recovery.
+Install [HeliPort](https://github.com/OpenIntelWireless/HeliPort/releases) **before** upgrading. On Tahoe, open it, join your network and add it to your login items. This laptop has no Ethernet, and `itlwm` does not work in the installer or in Recovery.
 
-## Bluetooth e i kernel panic di IntelBTPatcher
+## Bluetooth and the IntelBTPatcher kernel panics
 
-**Non attivare `IntelBTPatcher.kext` 2.4.0.** Su questa macchina ha causato 7 kernel panic identici:
+**Do not enable `IntelBTPatcher.kext` 2.4.0.** On this machine it caused 7 identical kernel panics:
 
 ```
 panic: IOGMD: not wired for the IODMACommand @IOMemoryDescriptor.cpp:3537
@@ -72,46 +72,52 @@ com.zxystd.IntelBTPatcher : CIntelBTPatcher::newHostDeviceRequest
 Process: UVCAssistant
 ```
 
-Il patcher intercetta anche le richieste USB della webcam. Bastano `IntelBluetoothFirmware` e `BlueToolFixup`, più il boot-arg `-ibtcompatbeta` e queste variabili NVRAM (già nel `config.plist`), senza le quali `bluetoothd` va in errore:
+The patcher also intercepts the webcam's USB requests. See [IntelBluetoothFirmware#486](https://github.com/OpenIntelWireless/IntelBluetoothFirmware/issues/486).
 
-| Variabile | Valore |
+`IntelBluetoothFirmware` and `BlueToolFixup` are enough, plus the `-ibtcompatbeta` boot argument and these NVRAM variables (already in `config.plist`), without which `bluetoothd` keeps faulting:
+
+| Variable | Value |
 |---|---|
-| `bluetoothInternalControllerInfo` | 14 byte a zero |
-| `bluetoothExternalDongleFailed` | 1 byte a zero |
+| `bluetoothInternalControllerInfo` | 14 zero bytes |
+| `bluetoothExternalDongleFailed` | 1 zero byte |
 
 ## Audio
 
-Tahoe non include più `AppleHDA`, quindi `AppleALC` non serve. Si usa [VoodooHDA 3.6.5](https://github.com/CloverHackyColor/VoodooHDA/releases/tag/Release365) installato nel sistema, seguendo [questa guida](https://github.com/vladII19/latitude-7390-tahoe-audio).
+Tahoe no longer ships `AppleHDA`, so `AppleALC` is of no use. This setup uses [VoodooHDA 3.6.5](https://github.com/CloverHackyColor/VoodooHDA/releases/tag/Release365) installed in the system, following [this guide](https://github.com/vladII19/latitude-7390-tahoe-audio).
 
-> **Sicurezza:** serve `csr-active-config = 03040000`, che permette di caricare estensioni del kernel non approvate. Anche `SecureBootModel` è `Disabled`.
+> **Security:** it needs `csr-active-config = 03040000`, which allows unapproved kernel extensions to load. `SecureBootModel` is also `Disabled`.
 
-1. Riavvia con il `config.plist` di questo repository.
-2. Estrai `VoodooHDA.kext`. In `Contents/Info.plist` imposta `VoodooHDAEnableVolumeChangeFix` a `true`, poi, dalla cartella che contiene il kext:
+1. Reboot with the `config.plist` from this repository.
+2. Unzip `VoodooHDA.kext`. In `Contents/Info.plist` set `VoodooHDAEnableVolumeChangeFix` to `true`, then, from the folder that contains the kext:
 
 ```bash
 codesign --force --sign - VoodooHDA.kext
 ```
 
-3. Installa e carica:
+3. Install and load it:
 
 ```bash
 sudo cp -RX VoodooHDA.kext /Library/Extensions/ && sudo chown -R root:wheel /Library/Extensions/VoodooHDA.kext && sudo chmod -R 755 /Library/Extensions/VoodooHDA.kext && sudo kmutil load -p /Library/Extensions/VoodooHDA.kext
 ```
 
-4. Consenti l'estensione in Privacy e sicurezza e riavvia.
+4. Allow the extension in Privacy & Security and reboot.
 
-Va reinstallato dopo ogni aggiornamento di macOS.
+It has to be reinstalled after every macOS update.
 
 ## USB
 
-Nessuna mappa USB: il controller principale ha 15 porte, entro il limite di macOS.
+No USB map: the main controller has 15 ports, within the macOS limit.
 
-## Debug
+## Debugging
 
-Se l'avvio si blocca, aggiungi ai boot-args `-v debug=0x100 keepsyms=1`.
+If boot hangs, add `-v debug=0x100 keepsyms=1` to the boot arguments.
 
-## Crediti
+## Credits
 
-[Acidanthera](https://github.com/acidanthera), [OpenIntelWireless](https://github.com/OpenIntelWireless), [VoodooI2C](https://github.com/VoodooI2C), [CloverHackyColor](https://github.com/CloverHackyColor/VoodooHDA), [vladII19](https://github.com/vladII19/latitude-7390-tahoe-audio) e la [guida Dortania](https://dortania.github.io/OpenCore-Install-Guide/). Le tabelle ACPI provengono dalla EFI Sonoma già presente su questo PC.
+[Acidanthera](https://github.com/acidanthera), [OpenIntelWireless](https://github.com/OpenIntelWireless), [VoodooI2C](https://github.com/VoodooI2C), [CloverHackyColor](https://github.com/CloverHackyColor/VoodooHDA), [vladII19](https://github.com/vladII19/latitude-7390-tahoe-audio) and the [Dortania guide](https://dortania.github.io/OpenCore-Install-Guide/).
 
-Lavoro svolto con l'aiuto di Claude (Anthropic).
+Made with help from Claude (Anthropic).
+
+## License
+
+[MIT](LICENSE) for the documentation and the configuration written for this repository. The ACPI tables in `EFI/OC/ACPI` come from the Sonoma EFI that was already on this laptop; their authors are unknown and the MIT license does not cover them.
