@@ -25,6 +25,7 @@ macOS Tahoe 26.7.3 with OpenCore 1.0.8, upgraded from Sonoma 14.8.7, dual bootin
 | Wi-Fi | ✅ with `itlwm` + HeliPort |
 | Bluetooth, including pairing | ✅ with the 2.5.4 fork (see below) |
 | Audio (speakers) | ✅ with VoodooHDA |
+| Brightness | ✅ slider, `Fn+S` / `Fn+B`; ❌ `Fn+↑` / `Fn+↓` (see below) |
 | Sleep, from the menu and by closing the lid | ✅ |
 | Microphone, headphone jack, webcam, individual USB ports, Thunderbolt | ❔ not verified |
 | AirDrop | ❌ not supported by `itlwm` |
@@ -84,6 +85,14 @@ You also need the `-ibtcompatbeta` boot argument and these NVRAM variables (alre
 |---|---|
 | `bluetoothInternalControllerInfo` | 14 zero bytes |
 | `bluetoothExternalDongleFailed` | 1 zero byte |
+
+## Brightness
+
+Use only the classic backlight registers fix: `-igfxblr`, also set as the `enable-backlight-registers-fix` device property.
+
+**Do not add `-igfxblt`**, even though WhateverGreen documents it for macOS 13.4 and later. On this machine, `-igfxblt -igfxbls` alone left the screen at minimum brightness, and with all three flags brightness could not be changed. The same failure of `-igfxblt` on recent macOS is reported in [bugtracker#2560](https://github.com/acidanthera/bugtracker/issues/2560). `-igfxbls` (smooth transitions) was removed too.
+
+`Fn+S` lowers and `Fn+B` raises the brightness. The keys printed on the keyboard, `Fn+↓` and `Fn+↑`, do nothing yet.
 
 ## Audio
 

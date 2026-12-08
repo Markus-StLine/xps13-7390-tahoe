@@ -1223,7 +1223,7 @@
 				AAAAAAAAAAAAAAAAAAA=
 				</data>
 				<key>boot-args</key>
-				<string>-igfxblr igfxrpsc=1 -igfxbls -vi2c-force-polling -igfxblt -ibtcompatbeta</string>
+				<string>-igfxblr igfxrpsc=1 -vi2c-force-polling -ibtcompatbeta</string>
 				<key>csr-active-config</key>
 				<data>
 				AwQAAA==
