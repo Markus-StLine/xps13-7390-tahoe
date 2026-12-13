@@ -26,7 +26,7 @@ macOS Tahoe 26.7.3 with OpenCore 1.0.8, upgraded from Sonoma 14.8.7, dual bootin
 | Bluetooth, including pairing | ✅ with the 2.5.4 fork (see below) |
 | Audio (speakers) | ✅ with VoodooHDA |
 | Brightness | ✅ slider, `Fn+S` / `Fn+B`; ❌ `Fn+↑` / `Fn+↓` (see below) |
-| Sleep, from the menu and by closing the lid | ✅ Wi-Fi, Bluetooth and speaker audio come back after waking from the menu (lid wake not re-tested after the power settings change) |
+| Sleep, from the menu and by closing the lid | ✅ Wi-Fi, Bluetooth and speaker audio come back after waking from the menu; the lid also wakes it, with `hibernatemode 0` (see *Power and sleep*) |
 | Webcam, internal microphone | ✅ |
 | USB: all three USB-C ports | ✅ a USB 3.2 stick is detected at 10 Gb/s on each |
 | Headphone jack | ❔ not verified |
