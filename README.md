@@ -27,7 +27,10 @@ macOS Tahoe 26.7.3 with OpenCore 1.0.8, upgraded from Sonoma 14.8.7, dual bootin
 | Audio (speakers) | ✅ with VoodooHDA |
 | Brightness | ✅ slider, `Fn+S` / `Fn+B`; ❌ `Fn+↑` / `Fn+↓` (see below) |
 | Sleep, from the menu and by closing the lid | ✅ |
-| Microphone, headphone jack, webcam, individual USB ports, Thunderbolt | ❔ not verified |
+| Webcam, internal microphone | ✅ |
+| USB: all three USB-C ports | ✅ a USB 3.2 stick is detected at 10 Gb/s on each |
+| Headphone jack | ❔ not verified |
+| Thunderbolt | ❌ macOS reports no Thunderbolt driver loaded (USB over the same ports works) |
 | AirDrop | ❌ not supported by `itlwm` |
 | Fingerprint reader, card reader | ❌ not configured |
 
