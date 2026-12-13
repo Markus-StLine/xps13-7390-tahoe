@@ -33,7 +33,7 @@ macOS Tahoe 26.7.3 with OpenCore 1.0.8, upgraded from Sonoma 14.8.7, dual bootin
 
 ## What is in this repository
 
-The configuration and the ACPI tables. Prebuilt kexts, drivers and OpenCore binaries are not stored in the repository: either download them from their original projects (table below) or take the ready-made EFI attached to the [latest release](https://github.com/Markus-StLine/xps13-7390-tahoe/releases/latest).
+The configuration and the ACPI tables. Prebuilt kexts, drivers and OpenCore binaries are not stored in the repository: either download them from their original projects (table below) or take the ready-made EFI attached to the [latest release](https://github.com/Markus-StLine/xps13-7390-tahoe/releases/latest). It leaves out `HfsPlus.efi` (proprietary, no clear license, entry disabled) and lists every component's license in `NOTICE.md`.
 
 `config.plist` is the one in use, with three changes: serial numbers removed, entries for kexts not used on Tahoe deleted, and the `Misc > Tools` list emptied.
 
