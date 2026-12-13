@@ -30,7 +30,7 @@ macOS Tahoe 26.7.3 with OpenCore 1.0.8, upgraded from Sonoma 14.8.7, dual bootin
 | Webcam, internal microphone | ✅ |
 | USB: all three USB-C ports | ✅ a USB 3.2 stick is detected at 10 Gb/s on each |
 | Headphone jack | ❔ not verified |
-| Thunderbolt | ❌ macOS reports no Thunderbolt driver loaded (USB over the same ports works) |
+| Thunderbolt | ❔ not tested with a Thunderbolt device. The controller (Alpine Ridge) is detected and USB over the two left ports works, but System Information shows no Thunderbolt driver loaded. A USB-C hub (not Thunderbolt) was the only device tried |
 | AirDrop | ❌ not supported by `itlwm` |
 | Fingerprint reader, card reader | ❌ not configured |
 
