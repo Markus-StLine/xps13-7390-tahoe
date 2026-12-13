@@ -33,7 +33,7 @@ macOS Tahoe 26.7.3 with OpenCore 1.0.8, upgraded from Sonoma 14.8.7, dual bootin
 
 ## What is in this repository
 
-Only the configuration and the ACPI tables. Download kexts, drivers and OpenCore binaries from their original projects.
+The configuration and the ACPI tables. Prebuilt kexts, drivers and OpenCore binaries are not stored in the repository: either download them from their original projects (table below) or take the ready-made EFI attached to the [latest release](https://github.com/Markus-StLine/xps13-7390-tahoe/releases/latest).
 
 `config.plist` is the one in use, with three changes: serial numbers removed, entries for kexts not used on Tahoe deleted, and the `Misc > Tools` list emptied.
 
@@ -116,6 +116,22 @@ sudo cp -RX VoodooHDA.kext /Library/Extensions/ && sudo chown -R root:wheel /Lib
 4. Allow the extension in Privacy & Security and reboot.
 
 It has to be reinstalled after every macOS update.
+
+## Power and sleep
+
+`config.plist` has `HibernateMode None`, so OpenCore cannot resume from a hibernation image. With the macOS defaults (`hibernatemode 3`, `standby 1`) a long sleep can end in a fresh boot and lose unsaved work. Turn hibernation off:
+
+```bash
+sudo pmset -a hibernatemode 0 standby 0 autopoweroff 0 powernap 0 proximitywake 0
+```
+
+The battery drains a little more during very long sleeps. The idle timers used on this laptop are a personal choice, not a requirement:
+
+```bash
+sudo pmset -c sleep 10 && sudo pmset -b sleep 5
+```
+
+`SMCBatteryManager` reports what the embedded controller says. The battery on this laptop is worn (about 58% of design capacity after 423 cycles); if yours is too, replacing it matters more than any setting.
 
 ## USB
 
