@@ -33,7 +33,7 @@ macOS Tahoe 26.7.3 with OpenCore 1.0.8, upgraded from Sonoma 14.8.7, dual bootin
 
 ## What is in this repository
 
-The configuration and the ACPI tables. Prebuilt kexts, drivers and OpenCore binaries are not stored in the repository: either download them from their original projects (table below) or take the ready-made EFI attached to the [latest release](https://github.com/Markus-StLine/xps13-7390-tahoe/releases/latest). It leaves out `HfsPlus.efi` (proprietary, no clear license, entry disabled) and lists every component's license in `NOTICE.md`.
+The configuration and the ACPI tables. Prebuilt kexts, drivers and OpenCore binaries are not stored in the repository: either download them from their original projects (table below) or take the ready-made EFI attached to the [latest release](https://github.com/Markus-StLine/xps13-7390-tahoe/releases/latest). It leaves out `HfsPlus.efi` (proprietary, no clear license, entry disabled) and lists every component's license in the `NOTICE.md` included in the zip.
 
 `config.plist` is the one in use, with three changes: serial numbers removed, entries for kexts not used on Tahoe deleted, and the `Misc > Tools` list emptied.
 
@@ -42,7 +42,7 @@ The configuration and the ACPI tables. Prebuilt kexts, drivers and OpenCore bina
 | File | Version | Source |
 |---|---|---|
 | `BOOTx64.efi`, `OpenCore.efi`, `OpenRuntime.efi`, `ResetNvramEntry.efi`, `ToggleSipEntry.efi` | 1.0.8 | [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg/releases) |
-| `HfsPlus.efi` | | [OcBinaryData](https://github.com/acidanthera/OcBinaryData) |
+| `HfsPlus.efi` | | [OcBinaryData](https://github.com/acidanthera/OcBinaryData) (see [HfsPlus.efi](#hfsplusefi)) |
 | `Lilu.kext` | 1.7.2 | [Lilu](https://github.com/acidanthera/Lilu/releases) |
 | `WhateverGreen.kext` | 1.7.1 | [WhateverGreen](https://github.com/acidanthera/WhateverGreen/releases) |
 | `VirtualSMC.kext`, `SMCProcessor.kext`, `SMCBatteryManager.kext`, `SMCDellSensors.kext` | 1.3.8 | [VirtualSMC](https://github.com/acidanthera/VirtualSMC/releases) |
@@ -54,6 +54,18 @@ The configuration and the ACPI tables. Prebuilt kexts, drivers and OpenCore bina
 | `itlwm.kext` | 2.3.0 | [itlwm](https://github.com/OpenIntelWireless/itlwm/releases) |
 | `IntelBluetoothFirmware.kext`, `IntelBTPatcher.kext` | 2.5.4 | [lshbluesky fork](https://github.com/lshbluesky/IntelBluetoothFirmware/releases) (unofficial) |
 | `BlueToolFixup.kext` | 2.7.2 | [BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM/releases) |
+
+### HfsPlus.efi
+
+`HfsPlus.efi` is a proprietary Apple driver with no clear redistribution license, so it is not stored here and not in the release zip: download it yourself.
+
+It lets OpenCore read HFS+ volumes, for example older installers and some Recovery media. The installed macOS (APFS) boots without it.
+
+1. Download `HfsPlus.efi` from the `Drivers` folder of [OcBinaryData](https://github.com/acidanthera/OcBinaryData).
+2. Copy it to `EFI/OC/Drivers/`.
+3. In `config.plist`, under `UEFI > Drivers`, its entry must be enabled: it already is in this repository's `config.plist`, and **disabled** in the release zip.
+
+If an entry is enabled but its file is missing, OpenCore stops at boot with an error. If you prefer not to use the driver, leave the file out and set the entry to disabled.
 
 ### Serial numbers
 
